@@ -105,16 +105,17 @@ function parse(a){const o={n:a[0],c:a[1],r:a[2],b:a[3],o:a[4],bv:a[5],bt:a[6],y:
  const w=WE.findIndex(x=>o.n.endsWith('('+x+')'));o.w=w;
  o.v=/StatTrak™/.test(o.n)?'StatTrak™':/^Souvenir /.test(o.n)&&w>=0?'Souvenir':'Thường';
  o.f=o.n.replace('StatTrak™ ','').replace(w>=0?/^Souvenir /:/^$/,'').replace(w>=0?' ('+WE[w]+')':'\0','');
- o.s=(o.n.replace(/[★™|()]/g,' ')+' '+(w>=0?WS[w]:'')+(o.v=='StatTrak™'?' st':'')).toLowerCase().replace(/-/g,'')+' '+o.n.toLowerCase();
+ o.s=(o.n.replace(/[★™|()]/g,' ')+' '+(w>=0?WS[w]:'')+(o.v=='StatTrak™'?' st':'')+(van(o.n)?' vanilla':'')).toLowerCase().replace(/-/g,'')+' '+o.n.toLowerCase();
  return o}
 const when=(d,y)=>new Date(d).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',...(y?{year:'numeric'}:{})});
+const van=n=>n.startsWith('★')&&!n.includes('|'),label=n=>van(n)?n+' (Vanilla)':n;
 const words=()=>$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
 const match=(o,t)=>t.every(x=>o.s.includes(x));
-function search(){const t=words();hits=[];if(t.length){hits=I.filter(o=>match(o,t)).sort((a,b)=>rank(b,t)-rank(a,t)).slice(0,30)}
+function search(){const t=words();hits=[];if(t.length){hits=I.filter(o=>match(o,t)).sort((a,b)=>rank(b,t)-rank(a,t))}
  hi=0;drawHits(t.length)}
-const rank=(o,t)=>{const w=o.s.split(/\s+/);return t.filter(x=>w.includes(x)).length*10+(o.w>=0?4:0)+(o.v=='Thường'?3:0)-o.n.length/100};
+const rank=(o,t)=>{if(van(o.n))return 100-o.n.length/100;const w=o.s.split(/\s+/);return t.filter(x=>w.includes(x)).length*10+(o.w>=0?4:0)+(o.v=='Thường'?3:0)-o.n.length/100};
 function drawHits(open){$('hits').hidden=!open;$('q').setAttribute('aria-expanded',!!open);
- $('hits').innerHTML=hits.map((o,i)=>`<li role="option" id="h${i}" data-i="${i}" aria-selected="${i==hi}"><span><i class="dot" style="background:${col(o.r)}"></i>${esc(o.n)}</span><b>${fmt(o.b??o.y)}</b></li>`).join('')||'<li>Không tìm thấy món nào. Thử bớt từ hoặc dùng tên tiếng Anh.</li>';
+ $('hits').innerHTML=hits.slice(0,60).map((o,i)=>`<li role="option" id="h${i}" data-i="${i}" aria-selected="${i==hi}"><span><i class="dot" style="background:${col(o.r)}"></i>${esc(label(o.n))}</span><b>${fmt(o.b??o.y)}</b></li>`).join('')+(hits.length>60?`<li>Còn ${(hits.length-60).toLocaleString('vi-VN')} món khác, gõ thêm để lọc bớt.</li>`:'')||'<li>Không tìm thấy món nào. Thử bớt từ hoặc dùng tên tiếng Anh.</li>';
  if(open&&hits.length)$('q').setAttribute('aria-activedescendant','h'+hi);else $('q').removeAttribute('aria-activedescendant')}
 
 const warn=t=>{$('warn').textContent=t||'';$('warn').hidden=!t};
@@ -140,7 +141,7 @@ function price(r){const o=by.get(r.n);if(!o)return{b:null,y:null};if(r.ph){const
 const val=r=>{const p=price(r);return(p.b??p.y??0)*r.q};
 function makeRow(r){const t=document.createElement('tr');t.dataset.id=r.id;
  t.innerHTML='<td class="n"><div class="pic th"><img alt="" loading="lazy"></div><span class="nm"></span><small class="nt"></small></td><td class="qq"><span class="q"><button data-s="-1" aria-label="Bớt một">−</button><input inputmode="numeric" autocomplete="off"><button data-s="1" aria-label="Thêm một">+</button></span></td><td class="b" data-l="BUFF163"></td><td class="y" data-l="YouPin"></td><td class="xx"><button class="x" title="Xóa khỏi kho">×</button></td>';
- t.querySelector('.nm').textContent=r.n;t.querySelector('input').setAttribute('aria-label','Số lượng '+r.n);t.querySelector('.x').setAttribute('aria-label','Xóa '+r.n);
+ t.querySelector('.nm').textContent=label(r.n);t.querySelector('input').setAttribute('aria-label','Số lượng '+r.n);t.querySelector('.x').setAttribute('aria-label','Xóa '+r.n);
  phase(t.querySelector('.n'),r);return t}
 function phase(box,r){const o=by.get(r.n);if(o?.d){const s=document.createElement('select');s.className='ph';s.setAttribute('aria-label','Phase của '+r.n);s.append(new Option('Chưa chọn phase',''),...Object.keys(o.d).map(p=>new Option(p,p)));box.append(s)}}
 function cell(td,v,q,url){td.replaceChildren();if(v==null){td.append('Chưa có giá');return}
@@ -161,10 +162,10 @@ async function askPics(){const l=queue().slice(0,500);if(!l.length)return;l.forE
 const tiles=new Map;let view='grid',openId=null;try{view=localStorage.view=='list'?'list':'grid'}catch{}
 function tile(r,i){let t=tiles.get(r.id);if(!t){t=document.createElement('button');t.className='tile';t.dataset.id=r.id;t.innerHTML='<span class="pic"><img alt="" loading="lazy"></span><span class="nm"></span><dl><dt>BUFF163</dt><dd class="b"></dd><dt>YouPin</dt><dd class="y"></dd></dl>';tiles.set(r.id,t)}
  if($('grid').children[i]!=t)$('grid').insertBefore(t,$('grid').children[i]||null);
- const p=price(r),two=p.b!=null&&p.y!=null;t.querySelector('.nm').textContent=r.n+(r.ph?' '+r.ph:'')+(r.q>1?' × '+r.q:'');
+ const p=price(r),two=p.b!=null&&p.y!=null;t.querySelector('.nm').textContent=label(r.n)+(r.ph?' '+r.ph:'')+(r.q>1?' × '+r.q:'');
  for(const k of['b','y']){const d=t.querySelector('.'+k);d.textContent=p[k]==null?'Chưa có':fmt(p[k]);d.classList.toggle('low',two&&p[k]<p[k=='b'?'y':'b'])}shot(t,r)}
 function sheet(){const r=rows.find(x=>x.id==openId),D=$('dlg');if(!r){openId=null;if(D.open)D.close();return}
- if(D.dataset.id!=r.id||!D.open){D.dataset.id=r.id;D.querySelector('.nm').textContent=r.n;D.querySelector('.phw').replaceChildren();phase(D.querySelector('.phw'),r)}paint(D,r);if(!D.open)D.showModal()}
+ if(D.dataset.id!=r.id||!D.open){D.dataset.id=r.id;D.querySelector('.nm').textContent=label(r.n);D.querySelector('.phw').replaceChildren();phase(D.querySelector('.phw'),r)}paint(D,r);if(!D.open)D.showModal()}
 const showView=()=>{$('grid').hidden=view!='grid';$('tab').hidden=view!='list';for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.w==view)};showView();
 function paint(t,r){const f=document.activeElement;
   const p=price(r),o=p.o,inp=t.querySelector('input'),s=t.querySelector('.ph');if(inp!=f)inp.value=r.q;if(s&&s!=f)s.value=r.ph||'';
@@ -207,7 +208,7 @@ $('sort').oninput=()=>{try{localStorage.sort=$('sort').value}catch{}draw()};try{
 const money=()=>{for(const b of $('cur').children)b.setAttribute('aria-pressed',b.dataset.c==cur)};money();
 $('cur').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cur=c;try{localStorage.cur=c}catch{}money();draw()};
 $('q').oninput=search;$('q').onfocus=()=>$('q').value&&I.length&&search();
-$('q').onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key=='ArrowDown'?1:-1)+hits.length)%hits.length;drawHits(1);$('h'+hi).scrollIntoView({block:'nearest'})}else if(e.key=='Enter'&&hits[hi]&&!$('hits').hidden)pick(hits[hi]);else if(e.key=='Escape')drawHits(0)};
+$('q').onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key=='ArrowDown'?1:-1)+Math.min(60,hits.length))%Math.min(60,hits.length);drawHits(1);$('h'+hi).scrollIntoView({block:'nearest'})}else if(e.key=='Enter'&&hits[hi]&&!$('hits').hidden)pick(hits[hi]);else if(e.key=='Escape')drawHits(0)};
 $('hits').onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)pick(hits[l.dataset.i])};
 $('q').onblur=()=>drawHits(0);
 
