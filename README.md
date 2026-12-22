@@ -28,14 +28,17 @@ Kiểm tra: mở `https://<tên-trang>.netlify.app/api/prices`. Thấy nhiều d
 
 ## Giá
 
-- `/api/prices` lấy giá từ [OpenSkin](https://openskin.dev) và tỷ giá từ [ExchangeRate-API](https://www.exchangerate-api.com). Netlify giữ bản giá khoảng 30 phút để mọi người dùng chung.
+- `/api/prices` lấy giá từ [BuyCS2](https://item.buycs2.com), nếu lỗi thì chuyển sang [OpenSkin](https://openskin.dev). Tỷ giá lấy từ [ExchangeRate-API](https://www.exchangerate-api.com). Netlify giữ bản giá khoảng 10 phút để mọi người dùng chung.
+- Nút **Cập nhật giá** gọi `/api/refresh` để lấy giá mới nhất mà nguồn đang có cho các món trong kho, không chờ 10 phút. Nguồn quét từng món theo nhịp riêng, nên có lúc bấm mà giá chưa đổi. Giờ ghi nhận giá hiện dưới tên từng món.
 - Khi không lấy được giá mới, trang dùng bản dự phòng trong `public/` và luôn ghi rõ giờ của giá. Làm mới bản dự phòng: `npm run update-prices` (cần Node 20 trở lên).
-- OpenSkin là dịch vụ bên thứ ba miễn phí, có thể thay đổi hoặc ngừng. Nguồn này chưa có giá theo phase Doppler của YouPin.
+- BuyCS2 và OpenSkin là dịch vụ bên thứ ba, có thể thay đổi hoặc ngừng. BuyCS2 không công bố điều khoản sử dụng API, nên nếu trang có nhiều người dùng thì nên hỏi họ trước. Khi đang dùng OpenSkin, giá theo phase Doppler của YouPin sẽ không có.
 - Thông tin độ hiếm: [CSGO-API](https://github.com/ByMykel/CSGO-API). Trang không thuộc BUFF163, YouPin hay Valve.
 
 ## Cấu trúc
 
 - `public/`: trang web và bản giá dự phòng
 - `netlify/functions/prices.mjs`: địa chỉ `/api/prices`
+- `netlify/functions/refresh.mjs`: địa chỉ `/api/refresh` cho nút Cập nhật giá
+- `netlify/functions/images.mjs`: địa chỉ `/api/images`, trả về địa chỉ hình skin trên máy chủ ảnh của Steam
 - `lib/prices.mjs`: tải và rút gọn bảng giá
 - `scripts/update-prices.mjs`: làm mới bản dự phòng

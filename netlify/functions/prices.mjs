@@ -1,13 +1,13 @@
 import { fetchPrices } from '../../lib/prices.mjs';
 
-// Mọi người xem dùng chung một bản giá được Netlify giữ lại 30 phút, nên OpenSkin không bị gọi dồn dập.
+// Mọi người xem dùng chung một bản giá được Netlify giữ lại 10 phút, nên nguồn giá không bị gọi dồn dập.
 export default async () => {
   try {
     return new Response(JSON.stringify(await fetchPrices()), {
       headers: {
         'content-type': 'application/json; charset=utf-8',
         'cache-control': 'public, max-age=300',
-        'netlify-cdn-cache-control': 'public, durable, s-maxage=1800, stale-while-revalidate=86400',
+        'netlify-cdn-cache-control': 'public, durable, s-maxage=600, stale-while-revalidate=86400',
       },
     });
   } catch (e) {
