@@ -25,6 +25,7 @@ h1{font-size:34px}
 #hits li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;cursor:pointer;border-radius:4px}
 #hits li[aria-selected=true],#hits li:hover{background:var(--fill)}
 #hits b{font-weight:500;white-space:nowrap}
+header{gap:12px}.fx{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:16px}.fx input{width:104px;height:44px;font-size:16px;font-weight:500;text-align:right;padding:0 10px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}.fx input[aria-invalid=true]{border:2px solid #d0342c}.fx button{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}#fxn{color:var(--soft);font-size:15px}
 #age{color:var(--soft);font-size:15px;margin:0}
 #sum{background:var(--field);color:#fff;padding-block:clamp(24px,4vw,44px)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,5vw,72px)}
@@ -75,7 +76,7 @@ dialog h2{font-size:28px;margin:16px 0 4px;overflow-wrap:anywhere}dialog small{c
 <header class="band">
 <div class="top"><h1>Kho skin của tôi</h1><div class="seg" id="cur" aria-label="Đơn vị tiền"><button data-c="vnd">VND</button><button data-c="cny">CNY</button><button data-c="usd">USD</button></div></div>
 <div class="find"><input id="q" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Thêm skin vào kho" autocomplete="off" spellcheck="false" placeholder="Thêm skin đang có, ví dụ: ak redline ft"><ul id="hits" role="listbox" hidden></ul></div>
-<p id="age" role="status">Đang tải bảng giá…</p><p id="warn" role="alert" hidden></p>
+<p id="age" role="status">Đang tải bảng giá…</p><div class="fx"><label for="fx">Tỷ giá: 1 CNY =</label><input id="fx" inputmode="decimal" autocomplete="off" aria-describedby="fxn"><span>₫</span><button id="fx0" hidden></button><span id="fxn" role="status"></span></div><p id="warn" role="alert" hidden></p>
 </header>
 <main>
 <div id="sum" class="band" hidden><div class="duo"><div><h2>Tổng theo BUFF163</h2><p class="big" id="tB"></p><div class="bar" id="bB"></div><p id="mB"></p></div><div><h2>Tổng theo YouPin</h2><p class="big" id="tY"></p><div class="bar" id="bY"></div><p id="mY"></p></div></div><p id="cmp"></p></div>
@@ -98,8 +99,16 @@ const COL={Covert:'#c4302f',Extraordinary:'#c4302f',Master:'#c4302f',Classified:
 let I=[],M,by=new Map,cur='vnd',hits=[],hi=0;
 let rows=[],ready=false,col0=null,mem=false,gone=null,sayT;const trs=new Map,local=new Map,busy=new Map,timers=new Map;
 try{cur=localStorage.cur||cur}catch{}
-const rate=()=>cur=='cny'?1:M[cur];
-const fmt=u=>u==null?'–':new Intl.NumberFormat(cur=='usd'?'en-US':'vi-VN',{style:'currency',currency:cur.toUpperCase(),currencyDisplay:'narrowSymbol',maximumFractionDigits:cur=='vnd'?0:2,minimumFractionDigits:cur=='vnd'?0:2}).format(cur=='vnd'?Math.round(u*rate()/100)*100:u*rate());
+/* tỷ giá CNY sang VND tự điền, để trống thì dùng tỷ giá thị trường */
+const FX='kho-skin-cs2-ty-gia';let own=0;try{own=+localStorage.getItem(FX)||0}catch{}
+const rate=()=>cur=='cny'?1:cur=='vnd'?own||Math.round(M.vnd):M[cur];
+/* "4.000", "4,000" và "4000" là bốn nghìn; "3886,5" là số lẻ */
+const readRate=t=>{t=t.replace(/[\s₫đ]/gi,'');if(/^\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,'');else t=t.replace(',','.');return/^\d+(\.\d+)?$/.test(t)?+t:NaN};
+const showRate=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
+function drawRate(){if(!M)return;const f=$('fx');if(document.activeElement!=f){f.value=showRate(own||Math.round(M.vnd));f.removeAttribute('aria-invalid')}
+ $('fx0').hidden=!own;$('fx0').textContent='Dùng tỷ giá thị trường '+showRate(Math.round(M.vnd));if(f.getAttribute('aria-invalid')!='true')$('fxn').textContent=own?'':'Tỷ giá thị trường, bấm vào ô để tự điền'}
+function setRate(v){own=v;try{v?localStorage.setItem(FX,v):localStorage.removeItem(FX)}catch{}if(cur!='vnd')$('cur').querySelector('[data-c=vnd]').click();else draw();drawRate()}
+const fmt=u=>u==null?'–':new Intl.NumberFormat(cur=='usd'?'en-US':'vi-VN',{style:'currency',currency:cur.toUpperCase(),currencyDisplay:'narrowSymbol',maximumFractionDigits:cur=='vnd'?0:2,minimumFractionDigits:cur=='vnd'?0:2}).format(u*rate());
 const col=r=>COL[r]||'#7b8188';
 function parse(a){const o={n:a[0],c:a[1],r:a[2],b:a[3],o:a[4],bv:a[5],bt:a[6],y:a[7],yv:a[8],yt:a[9],bi:a[10],yi:a[11],d:a[12]};
  const w=WE.findIndex(x=>o.n.endsWith('('+x+')'));o.w=w;
@@ -207,6 +216,11 @@ $('undo').onclick=()=>{if(gone){change(gone.id,gone);gone=null}$('say').hidden=t
 $('sort').oninput=()=>{try{localStorage.sort=$('sort').value}catch{}draw()};try{$('sort').value=localStorage.sort||'new'}catch{}
 const money=()=>{for(const b of $('cur').children)b.setAttribute('aria-pressed',b.dataset.c==cur)};money();
 $('cur').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cur=c;try{localStorage.cur=c}catch{}money();draw()};
+$('fx').oninput=e=>{const t=e.target.value.trim(),v=t?readRate(t):0,ok=!t||(v>=100&&v<=100000);
+ if(v>0&&v<100)return;/* đang gõ dở */
+ e.target.setAttribute('aria-invalid',!ok);if(ok)setRate(v);else $('fxn').textContent='Chưa hợp lệ, nhập số từ 100 đến 100.000'};
+$('fx').onfocus=e=>e.target.select();$('fx').onkeydown=e=>{if(e.key=='Enter')e.target.blur()};$('fx').onblur=()=>setTimeout(drawRate);
+$('fx0').onclick=()=>setRate(0);
 $('q').oninput=search;$('q').onfocus=()=>$('q').value&&I.length&&search();
 $('q').onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key=='ArrowDown'?1:-1)+Math.min(60,hits.length))%Math.min(60,hits.length);drawHits(1);$('h'+hi).scrollIntoView({block:'nearest'})}else if(e.key=='Enter'&&hits[hi]&&!$('hits').hidden)pick(hits[hi]);else if(e.key=='Escape')drawHits(0)};
 $('hits').onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)pick(hits[l.dataset.i])};
@@ -247,7 +261,7 @@ function usePrices(items,meta){const rare=new Map(I.map(o=>[o.n,o.r]));M=meta;I=
  overlay();
  for(const t of trs.values())t.remove();trs.clear();
  const t=new Date(M.time),h=(Date.now()-t)/36e5;
- $('age').textContent=`Giá lúc ${when(t,1)}${h>=24?`, đã ${Math.floor(h/24)} ngày chưa cập nhật`:''}. 1 CNY = ${Math.round(M.vnd).toLocaleString('vi-VN')} ₫`;
+ $('age').textContent=`Giá lúc ${when(t,1)}${h>=24?`, đã ${Math.floor(h/24)} ngày chưa cập nhật`:''}.`;drawRate();
  draw();if($('q').value&&document.activeElement==$('q'))search()}
 const get=async f=>{const x=await fetch(f);if(!x.ok)throw Error(f+' '+x.status);return x.json()};
 (async()=>{
