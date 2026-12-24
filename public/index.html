@@ -66,11 +66,19 @@ footer{padding-block:24px 90px;color:var(--soft);font-size:15px;border-top:1px s
 .tile .nm{display:block;margin:10px 0 6px;font-size:15px;line-height:1.3}
 .tile dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;font-size:15px;font-variant-numeric:tabular-nums}.tile dt{color:var(--soft)}.tile dd{margin:0;text-align:right;white-space:nowrap}.tile dd.low{font-weight:600}
 .th{width:64px;height:48px;padding:4px;aspect-ratio:auto;float:left;margin-right:12px}
-dialog{border:0;border-radius:8px;padding:20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog{border:0;border-radius:8px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
 dialog h2{font-size:28px;margin:16px 0 4px;overflow-wrap:anywhere}dialog small{color:var(--soft);font-size:15px;display:block}
 .dp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.dp h3{margin:0;font-size:15px;font-weight:500;color:var(--soft)}.dp p{margin:0;font-size:20px}.dp a{color:inherit;text-underline-offset:4px}
-.phw .ph{width:100%;margin:0 0 14px}.da{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.da .del{width:auto;font-size:16px;padding:0 10px;text-decoration:underline}#dc{margin-left:auto;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg)}
+#dlg>.pic{aspect-ratio:2/1;padding:4%}.phw .ph{width:100%;margin:0 0 14px}.da{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.da .del{width:auto;font-size:16px;padding:0 10px;text-decoration:underline}#dc{margin-left:auto;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg)}
 @media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.viz,.lg{--s-b:light-dark(#257de0,#338ced);--s-y:light-dark(#f47230,#e76624);--s-s:light-dark(#00b894,#00a888)}
+#port{padding-block:28px 8px}#port h2{font-size:28px}.gh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:4px 0 10px}.gh h3{margin:0;font-size:16px;font-weight:600}
+.rg button{padding:0 14px}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 20px;margin:6px 0 12px;max-width:760px}.st span{display:block;color:var(--soft);font-size:15px}.st b{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.lg i,.tip i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:7px}
+.plot{position:relative;height:270px;touch-action:pan-y}#iv .plot{height:190px}.plot svg{display:block;width:100%;height:100%;overflow:visible}.plot text{fill:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.plot .g{stroke:var(--line)}.plot .x{stroke:var(--soft);width:auto;height:auto}
+.viz.busy .plot,.viz.busy .st{opacity:.45}.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:0 6px 20px #0003;z-index:2}.tip b{font-weight:600;margin-right:6px}.tip div{line-height:1.6}
+.cn{margin:8px 0;color:var(--soft);font-size:15px;max-width:80ch}.cn button{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:32px}.viz summary{cursor:pointer;min-height:36px;font-size:15px}.viz .scroll{max-height:260px;overflow:auto}.viz table{font-size:14px}.viz th,.viz td,.viz td:last-child,.viz th:last-child{padding:6px 10px;width:auto}.viz thead{display:table-header-group}
+#iv{margin-bottom:14px}#iv .st b{font-size:17px}#iv .st{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 12px}#iv .st span{font-size:14px}
 .bk{display:flex;flex-wrap:wrap;gap:12px}.bk button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer}.btn input{position:absolute;opacity:0;width:1px;height:1px}.btn:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:760px){thead{display:none}#tb tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding-block:14px;border-bottom:1px solid var(--line)}#tb td{border:0;padding:0;text-align:left;width:auto}#tb .n{grid-column:1/-1}#tb .b,#tb .y{order:1}#tb .ct{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--soft)}#tb .ct::before{content:attr(data-l)}#tb .b::before,#tb .y::before{content:attr(data-l);display:block;color:var(--soft);font-size:14px}#tb .qq{order:2}#tb .xx{order:3;text-align:right}}
@@ -82,13 +90,14 @@ dialog h2{font-size:28px;margin:16px 0 4px;overflow-wrap:anywhere}dialog small{c
 </header>
 <main>
 <div id="sum" class="band" hidden><div class="duo"><div class="tc"><h2>Tổng giá nhập</h2><p class="big" id="tC"></p><div class="bar" id="bC"></div><p id="mC"></p></div><div><h2>Tổng theo BUFF163</h2><p class="big" id="tB"></p><div class="bar" id="bB"></div><p id="mB"></p></div><div><h2>Tổng theo YouPin</h2><p class="big" id="tY"></p><div class="bar" id="bY"></div><p id="mY"></p></div></div><p id="cmp"></p></div>
+<section id="port" class="band" hidden><div class="row"><h2>Giá trị kho theo thời gian</h2><div class="seg rg" aria-label="Khoảng thời gian"><button data-r="7">7 ngày</button><button data-r="30">1 tháng</button><button data-r="182">6 tháng</button><button data-r="365">1 năm</button></div></div><div class="viz" id="pv"><div class="st"></div><div class="lg"></div><div class="plot" tabindex="0" role="img"></div><p class="cn" role="status"></p><details><summary>Xem bảng số</summary><div class="scroll"><table><thead></thead><tbody></tbody></table></div></details></div></section>
 <section id="list" class="band">
 <p id="empty">Đang mở kho của bạn…</p>
 <div id="has" hidden><div class="row"><p id="n"></p><div class="act"><button id="ref">Cập nhật giá</button><div class="seg" id="view" aria-label="Kiểu hiển thị"><button data-w="grid">Lưới</button><button data-w="list">Danh sách</button></div><label>Sắp xếp <select id="sort"><option value="new">Mới thêm trước</option><option value="hi">Giá trị cao trước</option><option value="az">Theo tên</option></select></label></div></div><p id="rs" role="status" hidden></p>
 <div id="grid" hidden></div>
 <table id="tab"><thead><tr><th>Skin</th><th>Số lượng</th><th>Giá nhập</th><th>BUFF163</th><th>YouPin</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 </section></main>
-<dialog id="dlg" aria-labelledby="dn"><div class="pic"><img alt=""></div><h2 class="nm" id="dn"></h2><small class="nt"></small><div class="dp"><div class="cw"><label for="dcost">Giá nhập mỗi món (<span class="cu"></span>)</label><input class="c" id="dcost" inputmode="decimal" autocomplete="off" placeholder="Chưa điền"></div><div><h3>BUFF163</h3><p class="b"></p></div><div><h3>YouPin</h3><p class="y"></p></div></div><div class="phw"></div><div class="da"><span class="q"><button data-s="-1" aria-label="Bớt một">−</button><input id="dq" inputmode="numeric" autocomplete="off" aria-label="Số lượng"><button data-s="1" aria-label="Thêm một">+</button></span><button class="del x">Xóa khỏi kho</button><button id="dc" autofocus>Xong</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dn"><div class="pic"><img alt=""></div><h2 class="nm" id="dn"></h2><small class="nt"></small><div class="dp"><div class="cw"><label for="dcost">Giá nhập mỗi món (<span class="cu"></span>)</label><input class="c" id="dcost" inputmode="decimal" autocomplete="off" placeholder="Chưa điền"></div><div><h3>BUFF163</h3><p class="b"></p></div><div><h3>YouPin</h3><p class="y"></p></div></div><div class="phw"></div><div class="gh"><h3>Lịch sử giá mỗi món</h3><div class="seg rg" aria-label="Khoảng thời gian"><button data-r="7">7 ngày</button><button data-r="30">1 tháng</button><button data-r="182">6 tháng</button><button data-r="365">1 năm</button></div></div><div class="viz" id="iv"><div class="st"></div><div class="lg"></div><div class="plot" tabindex="0" role="img"></div><p class="cn" role="status"></p><details><summary>Xem bảng số</summary><div class="scroll"><table><thead></thead><tbody></tbody></table></div></details></div><div class="da"><span class="q"><button data-s="-1" aria-label="Bớt một">−</button><input id="dq" inputmode="numeric" autocomplete="off" aria-label="Số lượng"><button data-s="1" aria-label="Thêm một">+</button></span><button class="del x">Xóa khỏi kho</button><button id="dc" autofocus>Xong</button></div></dialog>
 <div id="say" role="status" hidden><span></span><button id="undo">Hoàn tác</button></div>
 <footer class="band"><p class="bk"><button id="out">Tải bản sao lưu</button><label class="btn">Nhập bản sao lưu<input id="in" type="file" accept=".json,application/json"></label></p><p>Kho được lưu ngay trong trình duyệt này, người khác không thấy. Xóa dữ liệu trình duyệt hoặc đổi máy thì cần bản sao lưu để lấy lại.</p><p>Giá là mức rao bán thấp nhất trên mỗi sàn, chưa tính phí, float, pattern và sticker gắn kèm. Đây không phải giá đã giao dịch. Bấm vào giá để mở món đó trên sàn. Món ít người bán có thể lệch xa giá thật, nên mở trang trên sàn để kiểm tra trước khi mua bán.</p>
 <p>Nguồn giá: <a href="https://item.buycs2.com">BuyCS2</a>, dự phòng <a href="https://openskin.dev">OpenSkin</a>. Tỷ giá: <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>. Thông tin skin: <a href="https://github.com/ByMykel/CSGO-API">CSGO-API</a>. Trang này không thuộc BUFF163, YouPin hay Valve.</p></footer>
@@ -184,8 +193,8 @@ function tile(r,i){let t=tiles.get(r.id);if(!t){t=document.createElement('button
  if($('grid').children[i]!=t)$('grid').insertBefore(t,$('grid').children[i]||null);
  const p=price(r),two=p.b!=null&&p.y!=null;t.querySelector('.nm').textContent=label(r.n)+(r.ph?' '+r.ph:'')+(r.q>1?' × '+r.q:'');t.querySelector('.cost').textContent=r.c==null?'Chưa điền':fmt(cost(r));
  for(const k of['b','y']){const d=t.querySelector('.'+k);d.textContent=p[k]==null?'Chưa có':fmt(p[k]);d.classList.toggle('low',two&&p[k]<p[k=='b'?'y':'b'])}shot(t,r)}
-function sheet(){const r=rows.find(x=>x.id==openId),D=$('dlg');if(!r){openId=null;if(D.open)D.close();return}
- if(D.dataset.id!=r.id||!D.open){D.dataset.id=r.id;D.querySelector('.nm').textContent=label(r.n);D.querySelector('.phw').replaceChildren();phase(D.querySelector('.phw'),r)}paint(D,r);if(!D.open)D.showModal()}
+function sheet(){charts();const r=rows.find(x=>x.id==openId),D=$('dlg');if(!r){openId=null;if(D.open)D.close();return}
+ if(D.dataset.id!=r.id||!D.open){D.dataset.id=r.id;const v=$('iv');v._a=null;for(const c of['.st','.lg','.plot','.cn'])v.querySelector(c).replaceChildren();v.querySelector('details').open=false;D.scrollTop=0;D.querySelector('.nm').textContent=label(r.n);D.querySelector('.phw').replaceChildren();phase(D.querySelector('.phw'),r)}paint(D,r);if(!D.open)D.showModal()}
 const showView=()=>{$('grid').hidden=view!='grid';$('tab').hidden=view!='list';for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.w==view)};showView();
 function paint(t,r){const f=document.activeElement,ci=t.querySelector('.c'),cu=t.querySelector('.cu');if(ci!=f){ci.value=costText(r);ci.removeAttribute('aria-invalid')}if(cu)cu.textContent=cur.toUpperCase();
   const p=price(r),o=p.o,inp=t.querySelector('.q input'),s=t.querySelector('.ph');if(inp!=f)inp.value=r.q;if(s&&s!=f)s.value=r.ph||'';
@@ -213,7 +222,75 @@ function draw(){if(!ready||!M)return;
  $('bC').innerHTML=V.map(r=>{const k=cost(r);return k?`<i style="width:${k*r.q/top*100}%;background:${col(by.get(r.n)?.r)}"></i>`:''}).join('');
  const miss=n=>n?`Chưa tính ${n} món không có giá trên sàn này`:'Đã tính đủ mọi món';$('mB').textContent=miss(noB);$('mY').textContent=miss(noY);
  const d=cB-cY;$('cmp').textContent=!cB?'':(noB||noY?'Tính riêng các món có giá trên cả hai sàn, ':'')+(Math.abs(d)<.005?'hai sàn đang ngang nhau.':`${d>0?'BUFF163 cao hơn YouPin':'YouPin cao hơn BUFF163'} ${fmt(Math.abs(d))} (${(Math.abs(d)/Math.min(cB,cY)*100).toLocaleString('vi-VN',{maximumFractionDigits:1})}%).`);
- const c=$('cmp');c.textContent=c.textContent.charAt(0).toUpperCase()+c.textContent.slice(1);if(openId)sheet()}
+ const c=$('cmp');c.textContent=c.textContent.charAt(0).toUpperCase()+c.textContent.slice(1);if(openId)sheet();charts()}
+/* ---- biểu đồ ---- */
+const HIST={hourly:new Map,daily:new Map,steam:new Map},wait=new Set,failed=new Map,DAY=1440;
+/* lịch sử BUFF163 và YouPin của nguồn bắt đầu cuối tháng 6/2026; mấy ngày đầu còn thiếu mẫu */
+const SRC0=Date.UTC(2026,5,29)/6e4,SRC1=Date.UTC(2026,6,7)/6e4;
+let pr=30,ir=30;try{pr=+localStorage.pr||30;ir=+localStorage.ir||30}catch{}
+const need=d=>d==7?['hourly']:d==365?['daily','steam']:['daily'];
+async function loadHist(kind,names){const l=names.filter(n=>!HIST[kind].has(n)&&!wait.has(kind+n));if(!l.length)return;
+ for(let i=0;i<l.length;i+=200){const part=l.slice(i,i+200);part.forEach(n=>wait.add(kind+n));
+  try{const x=await fetch('/api/history',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,items:part})});if(!x.ok)throw Error('history '+x.status);
+   const d=(await x.json()).data;for(const n of part){const o={};for(const m in d)o[m]=(d[m][n]||[]).filter(p=>kind!='daily'||p[0]>=SRC0).map(p=>[p[0],p[1]/M.usd]);if(kind=='steam')o.steam=smooth(o.steam);HIST[kind].set(n,o)}failed.delete(kind)
+  }catch(e){console.warn(e);failed.set(kind,1)}finally{part.forEach(n=>wait.delete(kind+n))}}
+ charts()}
+/* Steam có nhiều ngày bán lẻ tẻ nên lấy trung vị 7 ngày */
+const smooth=a=>a.map((p,i)=>{const w=a.slice(Math.max(0,i-3),i+4).map(x=>x[1]).sort((x,y)=>x-y);return[p[0],w[w.length>>1]]});
+const cheapest=r=>{const o=by.get(r.n);if(!r.ph||!o?.d)return true;const v=o.d[r.ph]?.[0],l=Object.values(o.d).map(x=>x[0]).filter(Boolean);return v!=null&&v<=Math.min(...l)};
+const nowMin=()=>Math.floor(Date.now()/6e4);
+/* cộng giá trị kho đang có theo giá từng thời điểm; chỉ gồm món có đủ lịch sử để đường không nhảy giả */
+function basket(rs,days,isItem){const kind=days==7?'hourly':'daily',step=days==7?60:DAY,end=nowMin(),from=end-days*DAY,lim=Math.max(from+(days==7?DAY:2*DAY),SRC1),H=r=>HIST[kind].get(r.n);
+ let mk=[['b','BUFF163','buff'],['y','YouPin','youpin']];const has=(r,[k,,m])=>by.get(r.n)?.[k]&&H(r)?.[m]?.length>1;
+ /* xem riêng một món thì vẽ sàn nào có dữ liệu, kể cả món mới ra */
+ if(isItem)mk=mk.filter(m=>has(rs[0],m));
+ const okR=mk.length?rs.filter(r=>cheapest(r)&&mk.every(m=>has(r,m)&&(isItem||H(r)[m[2]][0][0]<=lim))):[],left=rs.filter(r=>!okR.includes(r));
+ if(!okR.length)return{used:0,series:[],left};
+ const sum=(list,get,start,stop)=>{const out=[],ix=list.map(()=>0);for(let t=Math.ceil(start/step)*step;t<=stop;t+=step){let v=0;list.forEach((r,i)=>{const a=get(r);while(ix[i]+1<a.length&&a[ix[i]+1][0]<=t)ix[i]++;v+=a[ix[i]][1]*r.q});out.push([t,v])}return out};
+ const start=Math.max(from,...okR.flatMap(r=>mk.map(m=>H(r)[m[2]][0][0]))),live=Math.floor(Date.parse(M.time)/6e4);
+ const series=mk.map(([k,name,m])=>{const last=Math.max(...okR.map(r=>H(r)[m].at(-1)[0])),p=sum(okR,r=>H(r)[m],start,Math.min(last,live-1));p.push([live,okR.reduce((s,r)=>s+by.get(r.n)[k]*r.q,0)]);return{k,name,p}});
+ let sm=0;if(days==365){const S=r=>HIST.steam.get(r.n)?.steam||[],l=okR.filter(r=>S(r).length>20&&S(r)[0][0]<=from+21*DAY&&S(r).at(-1)[0]>end-21*DAY);sm=okR.length-l.length;
+  if(l.length&&!sm)series.push({k:'s',name:'Steam (tham khảo)',p:sum(l,S,Math.max(from,...l.map(r=>S(r)[0][0])),end-DAY)})}
+ return{used:okR.length,series,noSteam:sm,left}}
+const pctS=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+const axis=v=>{const x=v*rate();return new Intl.NumberFormat(cur=='usd'?'en-US':'vi-VN',{notation:Math.abs(x)>=1e5?'compact':'standard',maximumFractionDigits:x<10?2:x<1000?1:2}).format(x)};
+const NS='http://www.w3.org/2000/svg',el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const dfmt=(t,h)=>new Date(t*6e4).toLocaleString('vi-VN',h?{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}:{day:'2-digit',month:'2-digit',year:'numeric'});
+function plot(box,S,days,title){const P=box.querySelector('.plot'),W=P.clientWidth,Hh=P.clientHeight;box._a=[S,days,title];if(!W)return;P.replaceChildren();P.onpointermove=P.onpointerleave=P.onkeydown=P.onblur=null;
+ const st=box.querySelector('.st'),lg=box.querySelector('.lg');st.replaceChildren();lg.replaceChildren();box.querySelector('details').hidden=!S.length;if(!S.length)return;
+ const add=(t,v,c)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=t;b.textContent=v;d.append(a,b);st.append(d)};
+ for(const s of S)if(s.k!='s'){const f=s.p[0][0],late=f>nowMin()-(days-3)*DAY;add(s.name+(late?' từ '+new Date(f*6e4).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):' thay đổi'),pctS((s.p.at(-1)[1]/s.p[0][1]-1)*100))}const vb=S[0].p.map(p=>p[1]);add(S[0].name+' cao nhất',fmt(Math.max(...vb)));add(S[0].name+' thấp nhất',fmt(Math.min(...vb)));
+ for(const s of S){const d=document.createElement('span'),i=document.createElement('i');i.style.color=`var(--s-${s.k})`;d.append(i,s.name);lg.append(d)}
+ const all=S.flatMap(s=>s.p),x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));let lo=Math.min(...all.map(p=>p[1])),hi2=Math.max(...all.map(p=>p[1]));if(hi2-lo<hi2*.02){lo-=hi2*.02;hi2+=hi2*.02}
+ const r=rate(),raw=(hi2-lo)*r/4,mg=10**Math.floor(Math.log10(raw)),stp=[1,2,2.5,5,10].find(k=>k*mg>=raw)*mg,y0=Math.max(0,Math.floor(lo*r/stp)*stp),y1=Math.ceil(hi2*r/stp)*stp,T=[];for(let v=y0;v<=y1+stp/2;v+=stp)T.push(v/r);
+ const L=T.reduce((m,v)=>Math.max(m,axis(v).length*7.4),20)+10,B=Hh-24,X=t=>L+(t-x0)/(x1-x0||1)*(W-L-8),Y=v=>B-(v*r-y0)/(y1-y0)*(B-10),g=el('svg',{'aria-hidden':'true'});
+ for(const v of T){g.append(el('line',{class:'g',x1:L,x2:W,y1:Y(v),y2:Y(v)}),el('text',{x:L-10,y:Y(v)+4,'text-anchor':'end'},axis(v)))}
+ const n=Math.max(2,Math.min(6,Math.floor((W-L)/95)));for(let i=0;i<n;i++){const t=x0+(x1-x0)*i/(n-1);g.append(el('text',{x:X(t),y:Hh-4,'text-anchor':i?i==n-1?'end':'middle':'start'},new Date(t*6e4).toLocaleDateString('vi-VN',days==365?{month:'2-digit',year:'numeric'}:{day:'2-digit',month:'2-digit'})))}
+ for(const s of[...S].reverse())g.append(el('path',{d:'M'+s.p.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L'),fill:'none',style:`stroke:var(--s-${s.k})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+ const cx=el('line',{class:'x',y1:6,y2:B,visibility:'hidden'}),dots=S.map(s=>el('circle',{r:4,visibility:'hidden',style:`fill:var(--s-${s.k});stroke:var(--bg)`,'stroke-width':2}));g.append(cx,...dots);
+ const tip=document.createElement('div');tip.className='tip';tip.hidden=true;P.append(g,tip);P.setAttribute('aria-label',title+'. '+S.map(s=>`${s.name}: ${fmt(s.p[0][1])} lúc đầu, ${fmt(s.p.at(-1)[1])} hiện tại`).join('; ')+'. Dùng phím mũi tên để xem từng thời điểm.');
+ const ts=[...new Set(all.map(p=>p[0]))].sort((a,b)=>a-b),gap=days==7?180:2*DAY,near=(s,t)=>{let b=null;for(const p of s.p)if(!b||Math.abs(p[0]-t)<Math.abs(b[0]-t))b=p;return b&&Math.abs(b[0]-t)<=gap?b:null};let at=ts.length-1;
+ const show=i=>{at=Math.max(0,Math.min(ts.length-1,i));const t=ts[at],px=X(t);cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('visibility','visible');tip.replaceChildren();const h=document.createElement('div');h.textContent=dfmt(t,days==7);tip.append(h);
+  S.forEach((s,j)=>{const p=near(s,t);dots[j].setAttribute('visibility',p?'visible':'hidden');if(!p)return;dots[j].setAttribute('cx',X(p[0]));dots[j].setAttribute('cy',Y(p[1]));const d=document.createElement('div'),k=document.createElement('i'),b=document.createElement('b');k.style.color=`var(--s-${s.k})`;b.textContent=fmt(p[1]);d.append(k,b,s.name);tip.append(d)});
+  tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,px+14+w>W?px-w-14:px+14))+'px'};
+ const hide=()=>{tip.hidden=true;for(const e of[cx,...dots])e.setAttribute('visibility','hidden')};
+ P.onpointermove=e=>{const x=e.clientX-P.getBoundingClientRect().left,t=x0+(x-L)/(W-L-8)*(x1-x0);let b=0;ts.forEach((v,i)=>{if(Math.abs(v-t)<Math.abs(ts[b]-t))b=i});show(b)};P.onpointerleave=hide;P.onblur=hide;
+ P.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,Home:-1e9,End:1e9}[e.key];if(d){e.preventDefault();show(tip.hidden?(d<0?ts.length-1:0):at+d)}};
+ const row=(tag,c)=>{const tr=document.createElement('tr');for(const x of c){const t=document.createElement(tag);t.textContent=x;tr.append(t)}return tr},tb=box.querySelector('tbody'),fill=()=>{if(!box.querySelector('details').open)return;box.querySelector('thead').replaceChildren(row('th',['Thời điểm',...S.map(s=>s.name)]));tb.replaceChildren(...[...ts].reverse().map(t=>row('td',[dfmt(t,days==7),...S.map(s=>{const p=near(s,t);return p?fmt(p[1]):'–'})])))};
+ box.querySelector('details').ontoggle=fill;fill()}
+function note(box,parts,retry){const c=box.querySelector('.cn');c.replaceChildren(parts.filter(Boolean).join(' '));if(retry){const b=document.createElement('button');b.textContent='Thử lại';b.onclick=()=>{failed.clear();charts()};c.append(' ',b)}}
+const srcNote=d=>d==365?`Nguồn chỉ có lịch sử BUFF163 và YouPin từ khoảng đầu tháng 7/2026, phần này dài thêm mỗi ngày.`:'';
+function view1(box,rs,days,title,isItem){const names=[...new Set(rs.map(r=>r.n))],ks=need(days),bad=ks.some(k=>failed.has(k)),miss=ks.some(k=>names.some(n=>!HIST[k].has(n)));
+ for(const b of box.parentElement.querySelectorAll('.rg button'))b.setAttribute('aria-pressed',b.dataset.r==days);
+ box.classList.toggle('busy',miss&&!bad);if(miss){if(bad)return plot(box,[],days,title),note(box,['Chưa lấy được lịch sử giá.'],true);if(!box._a)note(box,['Đang tải lịch sử giá…']);for(const k of ks)loadHist(k,names);return}
+ const R=basket(isItem?rs.map(r=>({...r,q:1,ph:''})):rs,days,isItem);plot(box,R.series,days,title);
+ if(!R.used)return note(box,[isItem?'Nguồn chưa có đủ lịch sử giá cho món này trong khoảng này.':'Chưa món nào trong kho có đủ lịch sử giá trong khoảng này.']);
+ note(box,[isItem?(rs[0].ph&&!cheapest(rs[0])?'Nguồn không có lịch sử theo phase. Đường này là giá phase rẻ nhất, không phải '+rs[0].ph+'.':''):'Tính theo những món đang có trong kho và số lượng hiện tại, không phải lịch sử mua bán.',
+  !isItem&&R.left.length?`Chưa gồm ${R.left.length} loại vì nguồn thiếu lịch sử giá: ${R.left.slice(0,3).map(r=>label(r.n)+(r.ph?' '+r.ph:'')).join(', ')}${R.left.length>3?'…':''}.`:'',srcNote(days),days==365?(R.noSteam?(isItem?'Steam không có đủ lịch sử cho món này.':`Không vẽ đường Steam vì ${R.noSteam} loại thiếu lịch sử trên Steam.`):'Đường Steam cho đủ 1 năm, là giá đã bán trên Steam (trung vị 7 ngày) và thường cao hơn hai sàn.'):''])}
+let cT;function charts(){cancelAnimationFrame(cT);cT=requestAnimationFrame(()=>{if(!ready||!M)return;$('port').hidden=!rows.length;if(rows.length)view1($('pv'),rows,pr,'Giá trị kho',false);
+ const r=openId&&rows.find(x=>x.id==openId);if(r&&$('dlg').open)view1($('iv'),[r],ir,'Giá '+label(r.n),true)})}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-r]');if(!b)return;const it=!!b.closest('#dlg');if(it)ir=+b.dataset.r;else pr=+b.dataset.r;try{localStorage.pr=pr;localStorage.ir=ir}catch{}charts()});
+const chartRo=new ResizeObserver(l=>{for(const x of l){const b=x.target.closest('.viz');if(b._a&&b._w!=x.contentRect.width){b._w=x.contentRect.width;plot(b,...b._a)}}});for(const x of document.querySelectorAll('.plot'))chartRo.observe(x);
 const rowOf=e=>rows.find(r=>r.id==e.target.closest('[data-id]')?.dataset.id);
 $('tb').onclick=$('dlg').onclick=e=>{if(e.target==$('dlg')||e.target.id=='dc')return $('dlg').close();const r=rowOf(e);if(!r)return;const s=e.target.closest('[data-s]');
  if(s){const q=Math.max(1,Math.min(9999,r.q+ +s.dataset.s));if(q!=r.q)change(r.id,{...r,q},500)}
